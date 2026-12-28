@@ -15,10 +15,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F7F3FB">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="preload" href="assets/bricolage-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/tokens.css">
-<link rel="stylesheet" href="assets/home.css">
-<script type="module" src="assets/home.js"></script>
+<link rel="preload" href="static/bricolage-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="static/tokens.css">
+<link rel="stylesheet" href="static/home.css">
+<link rel="stylesheet" href="static/footer.css">
+<script type="module" src="static/home.js"></script>
 </head>
 <body>
 <header class="top wrap">
@@ -102,9 +103,19 @@
 </section>
 </main>
 
-<footer class="wrap">
-  <nav aria-label="Pages"><a href="support/">Aide</a><a href="confidentialite/">Confidentialité</a><a href="conditions/">Conditions</a><a href="mentions-legales/">Mentions légales</a><a href="suppression/">Supprimer mon compte</a></nav>
-  <p>Zéro Accent est édité par AB ECOM LLC. Contact : <a href="mailto:contact@zeroaccent.app">contact@zeroaccent.app</a></p>
+<footer class="site-footer">
+  <div class="inner">
+    <div>
+      <p class="logo"><img src="logo.svg" alt="">Zéro Accent</p>
+      <p>Le test qui te dit combien d’accent français tu as en anglais, et quels sons te trahissent.</p>
+    </div>
+    <nav class="cols" aria-label="Pied de page">
+      <div><h2>Essayer</h2><ul><li><a href="test/">Faire le test</a></li><li><a href="defi/">Lancer un défi</a></li></ul></div>
+      <div><h2>Aide</h2><ul><li><a href="support/">Aide et contact</a></li><li><a href="suppression/">Supprimer mon compte</a></li></ul></div>
+      <div><h2>Légal</h2><ul><li><a href="confidentialite/">Confidentialité</a></li><li><a href="conditions/">Conditions</a></li><li><a href="mentions-legales/">Mentions légales</a></li></ul></div>
+    </nav>
+    <p class="legal">© 2026 AB ECOM LLC · <a href="mailto:contact@zeroaccent.app">contact@zeroaccent.app</a></p>
+  </div>
 </footer>
 
 <div class="sticky" id="sticky"><a class="btn" href="test/">Faire le test 🎙️</a></div>

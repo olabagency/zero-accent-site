@@ -1,0 +1,19 @@
+/* Pied de page commun : fond bleu foncé, texte bleu clair (accents.blue de l'app). */
+.site-footer { margin: 56px 0 0; padding: 40px 20px 32px; width: 100%; max-width: none; background: var(--blue-light); color: var(--blue-tint); font-size: 15px; line-height: 23px; text-align: left; }
+.site-footer .inner { max-width: 1008px; margin: 0 auto; display: grid; gap: 28px; }
+.site-footer p { margin: 0; }
+.site-footer a { color: var(--blue-tint); text-decoration: none; display: inline-block; padding: 7px 0; }
+.site-footer a:hover { text-decoration: underline; }
+.site-footer a:focus-visible { outline: 3px solid var(--blue-tint); outline-offset: 2px; }
+.site-footer .logo { display: flex; align-items: center; gap: 10px; font: 800 20px Bricolage, sans-serif; margin-bottom: 8px; }
+.site-footer .logo img { width: 36px; height: 36px; border-radius: 10px; }
+.site-footer .cols { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px 16px; }
+.site-footer h2 { font: 800 13px Bricolage, sans-serif; text-transform: uppercase; letter-spacing: .06em; margin: 0 0 6px; color: var(--blue-tint); }
+.site-footer ul { list-style: none; margin: 0; padding: 0; }
+.site-footer li { margin: 0; }
+.site-footer .legal { border-top: 1px solid color-mix(in srgb, var(--blue-tint) 30%, transparent); padding-top: 16px; font-size: 13px; line-height: 19px; }
+@media (min-width: 760px) {
+  .site-footer .inner { grid-template-columns: 1.2fr 1.6fr; }
+  .site-footer .cols { grid-template-columns: repeat(3, 1fr); }
+  .site-footer .legal { grid-column: 1 / -1; }
+}

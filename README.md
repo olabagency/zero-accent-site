@@ -2,15 +2,15 @@
 
 Accueil, test d'accent web, duel, pages légales et d'aide : https://zeroaccent.app/ (branche `main`).
 
-Cahier des charges : [`docs/cahier-des-charges-test-accent-web.pdf`](docs/cahier-des-charges-test-accent-web.pdf)
+Le cahier des charges est dans le dépôt privé de l’app, `docs/`.
 
 ## Contenu
 
 - `test/` : test en 3 phrases ; `defi/` et `defi/0/` à `defi/100/` : duel, une page par note pour l'aperçu du lien
 - `confidentialite/`, `conditions/`, `support/`, `suppression/`, `mentions-legales/` : pages exigées par les boutiques
-- `assets/` : code du test (modules JavaScript sans dépendance), textes, réglages
+- `static/` : code du test (modules JavaScript sans dépendance), textes, réglages
 - `og/` : images d'aperçu des liens
-- `index.html`, `assets/home.*`, `assets/words/` : accueil, jeu d'écoute et voix des mots
+- `index.html`, `static/home.*`, `static/words/` : accueil, jeu d'écoute et voix des mots
 - `scripts/build.mjs` : régénère les couleurs, les pages de défi et les images
 - `tests/` : `npm test` (calculs) et `node tests/e2e.mjs` (parcours dans Chromium)
 
@@ -27,7 +27,7 @@ node --experimental-strip-types scripts/build.mjs --app ../zero-accent --images
 
 ## Mise en ligne du test
 
-La note vient toujours d'Azure : rien n'est simulé. Tant que `apiUrl` est vide dans `assets/config.js`,
+La note vient toujours d'Azure : rien n'est simulé. Tant que `apiUrl` est vide dans `static/config.js`,
 `/test/` et `/defi/` annoncent l'ouverture prochaine et sont en `noindex`.
 
 1. Déployer le serveur depuis le dépôt de l'app (`docs/DEPLOIEMENT.md`, « Test d'accent web »).
@@ -65,4 +65,4 @@ Android », ligne par événement dans la page d'administration de l'app, inscri
 
 ## Police
 
-Bricolage Grotesque (SIL Open Font License, `assets/bricolage-LICENSE.txt`), servie depuis le site.
+Bricolage Grotesque (SIL Open Font License, `static/bricolage-LICENSE.txt`), servie depuis le site.

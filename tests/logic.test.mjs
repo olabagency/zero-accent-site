@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { encodeWav, NAME_PATTERN, parseDuel, parseSource, ringName, testScore, verdict, weakSounds } from '../assets/logic.js';
+import { encodeWav, NAME_PATTERN, parseDuel, parseSource, ringName, testScore, verdict, weakSounds } from '../static/logic.js';
 
 test('anneau et note du test', () => {
   assert.deepEqual([34, 35, 59, 60].map(ringName), ['mint', 'butter', 'butter', 'peach']);

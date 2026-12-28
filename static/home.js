@@ -5,7 +5,7 @@ const el = (tag, className, text) => Object.assign(document.createElement(tag), 
 
 const player = new Audio();
 function play(word) {
-  player.src = new URL(`assets/words/${word}.mp3`, root);
+  player.src = new URL(`static/words/${word}.mp3`, root);
   player.play().catch(() => {});
 }
 

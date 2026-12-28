@@ -1,4 +1,4 @@
-// Parcours dans Chromium avec un faux micro : démo, puis serveur simulé (contrat du README).
+// Parcours dans Chromium avec un faux micro et un faux serveur (contrat du README).
 //   NODE_PATH=$(npm root -g) node tests/e2e.mjs [dossier des captures]
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -48,7 +48,7 @@ async function read(page) {
 }
 
 // ---- Fermé tant que le serveur n'est pas renseigné : aucune note inventée ----
-const closed = async (tab) => tab.route('**/assets/config.js', (route) => route.fulfill({
+const closed = async (tab) => tab.route('**/static/config.js', (route) => route.fulfill({
   contentType: 'text/javascript', body: "export const config = { apiUrl: '', anonKey: '', appStoreUrl: '', domain: 'zeroaccent.app' };",
 }));
 let page = await open('/test/', { config: closed });
@@ -73,7 +73,7 @@ let mode = 'ok';
 let nextScore = 68;
 const calls = [];
 const fake = async (tab) => {
-  await tab.route('**/assets/config.js', (route) => route.fulfill({
+  await tab.route('**/static/config.js', (route) => route.fulfill({
     contentType: 'text/javascript',
     body: "export const config = { apiUrl: 'https://api.test', anonKey: 'k', appStoreUrl: 'https://apps.apple.com/app/id1', domain: 'zeroaccent.app' };",
   }));

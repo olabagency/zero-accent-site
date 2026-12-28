@@ -6,8 +6,8 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { config } from '../assets/config.js';
-import { ringName } from '../assets/logic.js';
+import { config } from '../static/config.js';
+import { ringName } from '../static/logic.js';
 
 const root = resolve(import.meta.dirname, '..');
 const args = process.argv.slice(2);
@@ -25,7 +25,7 @@ if (args.includes('--app')) {
     ...pastel,
     ...Object.fromEntries(Object.entries(accents).flatMap(([n, a]) => [[`${n}-light`, a.light], [`${n}-tint`, a.tint], ...(n === 'red' ? [['red', a.main]] : [])])),
   };
-  write('assets/tokens.css', `/* Généré par scripts/build.mjs depuis src/theme/tokens.ts de l'app. Ne pas modifier. */\n:root {\n${Object.entries(vars).map(([k, v]) => `  --${kebab(k)}: ${v};`).join('\n')}\n}\n`);
+  write('static/tokens.css', `/* Généré par scripts/build.mjs depuis src/theme/tokens.ts de l'app. Ne pas modifier. */\n:root {\n${Object.entries(vars).map(([k, v]) => `  --${kebab(k)}: ${v};`).join('\n')}\n}\n`);
 }
 
 const site = `https://${config.domain}`;
@@ -54,10 +54,10 @@ function page({ up, kind, title, image, path }) {
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F7F3FB">
 <link rel="icon" href="${up}logo.svg" type="image/svg+xml">
-<link rel="preload" href="${up}assets/bricolage-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${up}assets/tokens.css">
-<link rel="stylesheet" href="${up}assets/app.css">
-<script type="module" src="${up}assets/app.js"></script>
+<link rel="preload" href="${up}static/bricolage-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${up}static/tokens.css">
+<link rel="stylesheet" href="${up}static/app.css">
+<script type="module" src="${up}static/app.js"></script>
 </head>
 <body data-page="${kind}">
 <main id="app"><noscript><p>Active JavaScript pour faire le test.</p></noscript></main>
@@ -78,10 +78,10 @@ if (args.includes('--images')) {
   const browser = await chromium.launch();
   const tab = await browser.newPage({ viewport: { width: 1200, height: 630 } });
   const data = (path, type) => `data:${type};base64,${readFileSync(join(root, path)).toString('base64')}`;
-  const tokens = readFileSync(join(root, 'assets/tokens.css'), 'utf8');
+  const tokens = readFileSync(join(root, 'static/tokens.css'), 'utf8');
   mkdirSync(join(root, 'og'), { recursive: true });
   const card = (n) => `<style>${tokens}
-@font-face{font-family:B;src:url(${data('assets/bricolage-800.woff2', 'font/woff2')})}
+@font-face{font-family:B;src:url(${data('static/bricolage-800.woff2', 'font/woff2')})}
 body{margin:0;width:1200px;height:630px;background:var(--bg);color:var(--text);font-family:B;font-weight:800;display:flex;align-items:center;justify-content:center;gap:70px}
 .ring{width:390px;height:390px;box-sizing:border-box;border-radius:50%;border:30px solid var(--${n === null ? 'lilac' : ringName(n)});background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center}
 b{font-size:130px;line-height:1}b small{font-size:70px}
