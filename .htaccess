@@ -1,5 +1,5 @@
-# Hostinger : le navigateur revérifie pages, code et styles à chaque visite (réponse 304 si inchangé),
-# pour ne jamais mélanger anciens et nouveaux fichiers après une mise à jour.
+# Hostinger gardait le code et les styles 7 jours. Ici le navigateur les redemande à chaque visite, pour ne
+# jamais mélanger anciens et nouveaux fichiers. Son CDN ne renvoie pas de 304 : ils sont retéléchargés.
 <IfModule mod_expires.c>
   ExpiresByType text/html "access plus 0 seconds"
   ExpiresByType text/css "access plus 0 seconds"
