@@ -1,4 +1,4 @@
-main { max-width: 760px; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 20px; display: flex; flex-direction: column; gap: 12px; }
 form { display: flex; flex-direction: column; gap: 10px; }
 #dashboard { display: flex; flex-direction: column; gap: 12px; }
 #dashboard[hidden] { display: none; }
