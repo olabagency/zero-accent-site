@@ -1,5 +1,10 @@
-// Page d'accueil : jeu d'écoute, explorateur des sons, bouton collant. Rien n'est envoyé.
+// Page d'accueil : jeu d'écoute, explorateur des sons, bouton collant. Seule la visite est comptée.
+import { countVisit, source, withSource } from './track.js';
+
 const root = new URL('../', import.meta.url);
+countVisit();
+// La provenance suit le visiteur jusqu'au test.
+if (source) for (const a of document.querySelectorAll('a[href="test/"], a[href="defi/"]')) a.href = withSource(a.href);
 const $ = (id) => document.getElementById(id);
 const el = (tag, className, text) => Object.assign(document.createElement(tag), { className: className ?? '', textContent: text ?? '' });
 

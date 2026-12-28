@@ -3,20 +3,16 @@ import * as api from './api.js';
 import * as mic from './audio.js';
 import { config } from './config.js';
 import { DUEL, SENTENCES, SOUNDS } from './content.js';
-import { isInApp, micProblem, NAME_PATTERN, parseDuel, parseSource, ringName, testScore, verdict, weakSounds } from './logic.js';
+import { isInApp, micProblem, NAME_PATTERN, parseDuel, ringName, testScore, verdict, weakSounds } from './logic.js';
 import { storyImage } from './share.js';
 import { t } from './texts.js';
+import { countVisit, source, withSource } from './track.js';
 
 const root = new URL('../', import.meta.url);
 const app = document.getElementById('app');
-const source = parseSource(location.search);
 const state = { flow: 'test', readings: [null, null, null], duel: null, duelTries: 0 };
 const track = (name, extra) => api.event(name, source, extra);
-const url = (path) => {
-  const u = new URL(path, root);
-  if (source) u.searchParams.set('s', source);
-  return u.href;
-};
+const url = (path) => withSource(new URL(path, root));
 
 /** Petit constructeur d'éléments ; le texte passe toujours par des nœuds texte. */
 function h(tag, props, ...children) {
@@ -381,7 +377,8 @@ function challenge(attempt) {
 
 /** La feuille de partage s'ouvre sur un nouvel appui : Safari refuse après un aller-retour réseau. */
 function offer(box, duel) {
-  const link = url(`defi/${duel.score}/?c=${duel.code}`);
+  // Les amis arrivés par ce lien comptent sous « defi », pas sous la provenance de l’envoyeur.
+  const link = new URL(`defi/${duel.score}/?c=${duel.code}&utm_source=defi`, root).href;
   const message = t.shareText(duel.score, link);
   const copy = button(t.copy, () => copyText(link, copy), 'secondary');
   const whatsapp = h('a', { class: 'btn secondary', href: `https://wa.me/?text=${encodeURIComponent(message)}`, target: '_blank', rel: 'noopener' }, t.whatsapp);
@@ -477,4 +474,5 @@ async function boot() {
   duelLanding();
 }
 
+countVisit();
 boot();

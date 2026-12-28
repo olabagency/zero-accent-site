@@ -1,0 +1,8 @@
+main { max-width: 760px; }
+form { display: flex; flex-direction: column; gap: 10px; }
+#dashboard { display: flex; flex-direction: column; gap: 12px; }
+#dashboard[hidden] { display: none; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--surface); }
+th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }

@@ -30,6 +30,8 @@ async function open(path, { config } = {}) {
   const page = await context.newPage();
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => m.type() === 'error' && !config && errors.push(m.text()));
+  // Aucun essai ne touche le vrai serveur.
+  await page.route('https://*.supabase.co/**', (route) => route.fulfill({ headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' }, json: {} }));
   if (config) await config(page);
   await page.goto(base + path);
   return page;
@@ -126,6 +128,30 @@ await sees(page, '13 points de moins que Léa');
 await snap(page, '8-victoire');
 for (const name of ['visit', 'duel_get', 'web_consent', 'web_mic_ready', 'web_duel_opened', 'web_duel_played']) assert.ok(calls.includes(name), name);
 
+// ---- Provenance et page admin ----
+const sent = [];
+page = await open('/?utm_source=TikTok', { config: async (tab) => {
+  await tab.route('https://*.supabase.co/**', async (route) => {
+    const body = route.request().postDataJSON();
+    sent.push(body);
+    const stats = { sources: [{ source: 'tiktok', visits: 12, started: 7, completed: 5, duels: 2, played: 1, store: 0 }], days: [{ day: '2026-12-28', visits: 12, started: 7, completed: 5 }] };
+    const refused = body.action === 'admin_stats' && body.password !== 'le bon mot de passe';
+    await route.fulfill({ status: refused ? 401 : 200, headers: { 'Access-Control-Allow-Origin': '*' }, json: refused ? {} : stats });
+  });
+} });
+await page.waitForTimeout(500);
+assert.ok(sent.some((b) => b.name === 'web_visit' && b.source === 'tiktok'), 'visite comptée');
+assert.match(await page.locator('header a.btn').getAttribute('href'), /test\/\?utm_source=tiktok$/);
+await page.goto(`${base}/admin/`);
+await page.getByLabel('Mot de passe').fill('faux');
+await click(page, 'Entrer');
+await sees(page, 'Mot de passe incorrect');
+await page.getByLabel('Mot de passe').fill('le bon mot de passe');
+await click(page, 'Entrer');
+await sees(page, 'Par provenance');
+await sees(page, 'tiktok');
+await snap(page, '9-admin');
+
 
 // ---- Test complet, défi, effacement ----
 nextScore = 68;
@@ -152,7 +178,7 @@ await click(page, 'Envoyer le défi');
 const link = await page.getByRole('link', { name: 'Envoyer sur WhatsApp' }).getAttribute('href');
 const duelUrl = new URL(decodeURIComponent(link.split('text=')[1]).match(/http\S+/)[0]);
 assert.equal(duelUrl.pathname, '/defi/68/');
-assert.equal(duelUrl.searchParams.get('s'), 'tiktok-012');
+assert.equal(duelUrl.searchParams.get('utm_source'), 'defi');
 await click(page, 'Fermer');
 await click(page, 'Effacer mon test');
 await sees(page, 'Ton test est effacé');

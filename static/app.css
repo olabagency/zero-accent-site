@@ -69,6 +69,7 @@ mark { background: var(--mint); color: var(--violet); }
 .choices .btn { flex: 1; width: auto; min-height: 44px; font-size: 14px; border: 1.5px solid var(--border); padding: 6px 10px; }
 .help { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
 .note.legal { font-size: 11px; line-height: 16px; }
+[hidden] { display: none !important; }
 .faq { border-top: 1.5px solid var(--border); padding-top: 12px; margin-top: 16px; }
 .faq summary { min-height: 44px; display: list-item; padding: 10px 0; font-weight: 700; cursor: pointer; }
 .faq p { color: var(--text-muted); padding-bottom: 8px; }

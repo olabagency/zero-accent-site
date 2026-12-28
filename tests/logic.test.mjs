@@ -24,7 +24,8 @@ test('adresse d’un défi, provenance, prénom', () => {
   assert.equal(parseDuel('/defi/101/', '?c=K7Q2M9TX'), null);
   assert.equal(parseDuel('/defi/61/', '?c=abc'), null);
   assert.equal(parseSource('?s=tiktok-012'), 'tiktok-012');
-  assert.equal(parseSource('?s=<script>'), '');
+  assert.equal(parseSource('?utm_source=TikTok.com&s=x'), 'tiktok-com');
+  assert.equal(parseSource('?utm_source=<>'), '');
   assert.ok(NAME_PATTERN.test('Léa-Marie d’Arc'));
   assert.ok(!NAME_PATTERN.test('Léa <3'));
 });

@@ -37,10 +37,11 @@ export function parseDuel(pathname, search) {
   return { score: Number(m[1]), code };
 }
 
-/** Provenance (?s=tiktok-012), bornée aux caractères d'un jeton de campagne. */
+/** Provenance (?utm_source=tiktok, ou l'ancien ?s=), ramenée aux caractères d'un jeton de campagne. */
 export function parseSource(search) {
-  const s = new URLSearchParams(search).get('s') ?? '';
-  return /^[\w-]{1,40}$/.test(s) ? s : '';
+  const params = new URLSearchParams(search);
+  const raw = params.get('utm_source') || params.get('s') || '';
+  return raw.toLowerCase().replace(/[^\w-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
 }
 
 /** Navigateur intégré d'une app, où le micro est souvent bloqué. */
