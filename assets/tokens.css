@@ -1,0 +1,41 @@
+/* Généré par scripts/build.mjs depuis src/theme/tokens.ts de l'app. Ne pas modifier. */
+:root {
+  --bg: #F7F3FB;
+  --surface: #FFFFFF;
+  --surface-raised: #EFEAF7;
+  --border: #E4DEEF;
+  --border-strong: #D2C9E3;
+  --text: #2A2740;
+  --text-muted: #5E5A73;
+  --text-soft: #46425C;
+  --text-faint: #77738C;
+  --good: #2E8B5E;
+  --almost: #C2661A;
+  --bad: #D2503A;
+  --record: #F08A6E;
+  --ink: #2A2740;
+  --on-ink: #FFFFFF;
+  --cream-bg: #F4EFE6;
+  --cream-text: #1B1A17;
+  --lilac: #C9C2F5;
+  --peach: #FFC8B4;
+  --mint: #BFE8D6;
+  --butter: #FFE9A8;
+  --coral: #F08A6E;
+  --violet: #6C63D9;
+  --violet-light: #3C3591;
+  --violet-tint: #E6E1FC;
+  --pink-light: #8A2752;
+  --pink-tint: #FDE3EE;
+  --orange-light: #8A3A22;
+  --orange-tint: #FFE3D8;
+  --green-light: #1F5E40;
+  --green-tint: #DDF3EA;
+  --blue-light: #22437F;
+  --blue-tint: #E0EAFC;
+  --yellow-light: #6E5208;
+  --yellow-tint: #FFF1C7;
+  --red-light: #7E2A1E;
+  --red-tint: #FDE1DB;
+  --red: #D2503A;
+}
