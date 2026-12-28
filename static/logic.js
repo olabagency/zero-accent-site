@@ -46,6 +46,16 @@ export function parseSource(search) {
 /** Navigateur intégré d'une app, où le micro est souvent bloqué. */
 export const isInApp = (ua) => /musical_ly|Bytedance|TikTok|trill|Instagram|FBAN|FBAV|Snapchat/i.test(ua);
 
+/** Pourquoi le micro ne s'ouvre pas. `state` : réponse de navigator.permissions, si disponible. */
+export function micProblem(error, state) {
+  if (error?.name === 'NotFoundError' || error?.name === 'OverconstrainedError') return 'missing';
+  if (error?.name === 'NotReadableError' || error?.name === 'AbortError') return 'busy';
+  if (error?.name !== 'NotAllowedError' && error?.name !== 'SecurityError') return 'other';
+  if (/system/i.test(error.message ?? '')) return 'system';
+  if (state === 'denied') return 'blocked';
+  return 'dismissed';
+}
+
 /** WAV PCM 16 bits mono (même en-tête que _shared/scoring/wav.ts de l'app). */
 export function encodeWav(samples, sampleRate) {
   const out = new Uint8Array(44 + samples.length * 2);

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { encodeWav, NAME_PATTERN, parseDuel, parseSource, ringName, testScore, verdict, weakSounds } from '../static/logic.js';
+import { encodeWav, micProblem, NAME_PATTERN, parseDuel, parseSource, ringName, testScore, verdict, weakSounds } from '../static/logic.js';
 
 test('anneau et note du test', () => {
   assert.deepEqual([34, 35, 59, 60].map(ringName), ['mint', 'butter', 'butter', 'peach']);
@@ -33,4 +33,13 @@ test('WAV 16 kHz : 15 secondes tiennent sous 600 Ko', () => {
   const wav = encodeWav(new Float32Array(16000 * 15), 16000);
   assert.ok(wav.length < 600 * 1024);
   assert.equal(new DataView(wav.buffer).getUint32(24, true), 16000);
+});
+
+test('cause du micro fermé', () => {
+  const refused = (message) => ({ name: 'NotAllowedError', message });
+  assert.equal(micProblem(refused('Permission denied'), 'denied'), 'blocked');
+  assert.equal(micProblem(refused('Permission denied by system'), 'prompt'), 'system');
+  assert.equal(micProblem(refused('Permission dismissed'), 'prompt'), 'dismissed');
+  assert.equal(micProblem({ name: 'NotFoundError' }), 'missing');
+  assert.equal(micProblem(new Error('unsupported')), 'other');
 });

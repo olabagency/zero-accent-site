@@ -115,7 +115,14 @@ export const t = {
     TOO_LOUD: 'Le son sature. Éloigne un peu le téléphone.',
   },
   micDeniedTitle: 'Sans micro, on ne peut pas t’écouter',
-  micDenied: 'Autorise le micro dans les réglages de ton navigateur, puis réessaie.',
+  micHelp: {
+    blocked: ['Ton navigateur bloque le micro pour ce site, il ne te le redemandera pas tout seul.', 'Clique sur l’icône à gauche de l’adresse (réglages du site).', 'Passe « Micro » sur « Autoriser ».', 'Recharge la page.'],
+    system: ['Ton appareil interdit le micro à ce navigateur.', 'Sur Mac : Réglages Système, Confidentialité et sécurité, Microphone.', 'Active ton navigateur, puis quitte-le et rouvre-le.'],
+    dismissed: ['La demande de micro a été fermée ou refusée. Réessaie et choisis « Autoriser ».', 'Aucune demande ne s’affiche ? Clique sur l’icône à gauche de l’adresse et autorise le micro.'],
+    missing: ['Aucun micro trouvé. Branche-en un ou vérifie celui de ton appareil, puis réessaie.'],
+    busy: ['Le micro est peut-être utilisé par une autre application (appel, visio). Ferme-la, puis réessaie.'],
+    other: ['Le micro n’a pas pu s’ouvrir. Recharge la page ou essaie avec un autre navigateur.'],
+  },
   openIn: (browser) => `Ouvre cette page dans ${browser}`,
   openInHint: 'Touche ••• puis « Ouvrir dans le navigateur ».',
   errors: {

@@ -3,7 +3,7 @@ import * as api from './api.js';
 import * as mic from './audio.js';
 import { config } from './config.js';
 import { DUEL, SENTENCES, SOUNDS } from './content.js';
-import { isInApp, NAME_PATTERN, parseDuel, parseSource, ringName, testScore, verdict, weakSounds } from './logic.js';
+import { isInApp, micProblem, NAME_PATTERN, parseDuel, parseSource, ringName, testScore, verdict, weakSounds } from './logic.js';
 import { storyImage } from './share.js';
 import { t } from './texts.js';
 
@@ -71,7 +71,7 @@ function askConsent(then) {
     track('web_consent');
     const failed = await opening;
     box.close();
-    failed ? micBlocked(() => prepareMic(then)) : ready(then);
+    failed ? micBlocked(failed, () => prepareMic(then)) : ready(then);
   });
   const box = dialog(
     h('h2', null, t.consentTitle),
@@ -85,8 +85,8 @@ function askConsent(then) {
 async function prepareMic(then) {
   try {
     await mic.openMic();
-  } catch {
-    return micBlocked(() => prepareMic(then));
+  } catch (e) {
+    return micBlocked(e, () => prepareMic(then));
   }
   ready(then);
 }
@@ -96,14 +96,20 @@ function ready(then) {
   then();
 }
 
-function micBlocked(retry) {
+async function micBlocked(error, retry) {
   track('web_mic_blocked');
   if (isInApp(navigator.userAgent)) {
     const browser = /iPhone|iPad|iPod/.test(navigator.userAgent) ? 'Safari' : 'Chrome';
     const copy = button(t.copy, () => copyText(location.href, copy));
     return show(h('h1', null, t.openIn(browser)), h('p', { class: 'lead' }, t.openInHint), copy);
   }
-  show(h('h1', null, t.micDeniedTitle), h('p', { class: 'lead' }, t.micDenied), button(t.retry, retry));
+  const permission = await navigator.permissions?.query({ name: 'microphone' }).catch(() => null);
+  const [why, ...steps] = t.micHelp[micProblem(error, permission?.state)];
+  show(h('h1', null, t.micDeniedTitle), h('p', { class: 'lead' }, why),
+    steps.length ? h('ol', { class: 'help' }, steps.map((step) => h('li', null, step))) : '',
+    button(t.retry, retry));
+  // Autorisé dans les réglages : on reprend sans attendre un nouvel appui.
+  if (permission) permission.onchange = () => { if (permission.state === 'granted') { permission.onchange = null; retry(); } };
 }
 
 async function copyText(value, control) {
@@ -170,8 +176,8 @@ function reading(index) {
     releasedEarly = false;
     try {
       await mic.start();
-    } catch {
-      return micBlocked(() => prepareMic(() => reading(index)));
+    } catch (e) {
+      return micBlocked(e, () => prepareMic(() => reading(index)));
     }
     phase = 'recording';
     micButton.classList.add('on');

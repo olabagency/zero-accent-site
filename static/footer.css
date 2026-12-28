@@ -1,5 +1,5 @@
-/* Pied de page commun : fond bleu foncé, texte bleu clair (accents.blue de l'app). */
-.site-footer { margin: 56px 0 0; padding: 40px 20px 32px; width: 100%; max-width: none; background: var(--blue-light); color: var(--blue-tint); font-size: 15px; line-height: 23px; text-align: left; }
+/* Pied de page commun : fond bleu nuit du bouton « Faire le test » (colors.text), texte bleu clair. */
+.site-footer { margin: 56px 0 0; padding: 40px 20px 32px; width: 100%; max-width: none; background: var(--text); color: var(--blue-tint); font-size: 15px; line-height: 23px; text-align: left; }
 .site-footer .inner { max-width: 1008px; margin: 0 auto; display: grid; gap: 28px; }
 .site-footer p { margin: 0; }
 .site-footer a { color: var(--blue-tint); text-decoration: none; display: inline-block; padding: 7px 0; }

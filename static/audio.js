@@ -2,22 +2,24 @@
 import { encodeWav } from './logic.js';
 
 export const MAX_MS = 15_000;
-let ctx, stream, node, source, chunks;
+let ctx, loaded, stream, node, source, chunks;
 
 /** À appeler depuis un appui : ouvre la demande de micro et prépare l'audio (exigé par iOS). */
 export async function openMic() {
   if (!navigator.mediaDevices?.getUserMedia || !window.AudioContext) throw new Error('unsupported');
-  if (!ctx) {
-    const created = new AudioContext();
-    await created.audioWorklet.addModule(new URL('./recorder-worklet.js', import.meta.url));
-    ctx = created;
-  }
-  if (ctx.state !== 'running') await ctx.resume();
+  ctx ??= new AudioContext();
+  if (ctx.state !== 'running') ctx.resume().catch(() => {});
+  // La demande de micro part en premier, sans attendre le chargement du reste.
   if (!stream?.active) {
     stream = await navigator.mediaDevices.getUserMedia({
       audio: { channelCount: 1, echoCancellation: false, noiseSuppression: false, autoGainControl: false },
     });
   }
+  loaded ??= ctx.audioWorklet.addModule(new URL('./recorder-worklet.js', import.meta.url)).catch((e) => {
+    loaded = undefined;
+    throw e;
+  });
+  await loaded;
 }
 
 export function closeMic() {
