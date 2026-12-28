@@ -76,7 +76,7 @@ async function askConsent(then) {
   failed ? micBlocked(failed, () => prepareMic(then)) : ready(then);
 }
 
-const consentNote = () => !api.hasConsent() && h('p', { class: 'note' }, t.consentLine,
+const consentNote = () => !api.hasConsent() && h('p', { class: 'note legal' }, t.consentLine,
   h('a', { href: new URL('confidentialite/#test-web', root), target: '_blank' }, t.privacy), '.');
 
 async function prepareMic(then) {
@@ -134,8 +134,9 @@ function home() {
     ),
     h('div', { class: 'bottom' },
       button(t.cta, () => askConsent(() => { state.flow = 'test'; nextSentence(); })),
-      note(t.reassurance), consentNote()),
+      note(t.reassurance)),
     h('section', { class: 'faq' }, t.faq.map(([q, a]) => h('details', null, h('summary', null, q), h('p', null, a)))),
+    consentNote(),
   );
 }
 

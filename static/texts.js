@@ -21,7 +21,7 @@ export const t = {
   ],
 
   // Accord
-  consentLine: 'En commençant, tu confirmes avoir 15 ans ou plus et tu acceptes que ta voix soit envoyée à Microsoft Azure AI Speech pour être notée. ',
+  consentLine: 'En commençant, tu acceptes que ta voix soit envoyée à Microsoft Azure AI Speech pour être notée. ',
   privacy: 'Politique de confidentialité',
 
   // Lecture
