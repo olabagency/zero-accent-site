@@ -21,12 +21,7 @@ export const t = {
   ],
 
   // Accord
-  consentTitle: 'Avant ton test : comment ta voix est notée',
-  consentBefore: 'Pour noter ta prononciation, l’enregistrement de ta voix (quelques secondes) et la phrase lue sont envoyés à ',
-  consentProvider: 'Microsoft Azure AI Speech',
-  consentAfter: ', un service d’IA tiers. Nous gardons tes notes 90 jours ; ta voix n’est pas gardée. Réservé aux 15 ans et plus.',
-  consentAccept: 'J’accepte et je fais le test',
-  consentLater: 'Pas maintenant',
+  consentLine: 'En commençant, tu confirmes avoir 15 ans ou plus et tu acceptes que ta voix soit envoyée à Microsoft Azure AI Speech pour être notée. ',
   privacy: 'Politique de confidentialité',
 
   // Lecture

@@ -57,30 +57,27 @@ function ring(score, size = '') {
 
 // ---- Accord et micro ----
 
-function askConsent(then) {
+/** Appuyer sur le bouton de départ vaut accord : la ligne placée dessous le dit (consentNote). */
+let consenting = false;
+async function askConsent(then) {
   if (api.hasConsent()) return prepareMic(then);
-  const accept = button(t.consentAccept, async () => {
-    accept.disabled = true;
-    const opening = mic.openMic().catch((e) => e); // tout de suite, pendant l'appui (iOS)
-    try {
-      await api.consent(source);
-    } catch (e) {
-      box.close();
-      return showError(e, () => askConsent(then));
-    }
-    track('web_consent');
-    const failed = await opening;
-    box.close();
-    failed ? micBlocked(failed, () => prepareMic(then)) : ready(then);
-  });
-  const box = dialog(
-    h('h2', null, t.consentTitle),
-    h('p', null, t.consentBefore, h('strong', null, t.consentProvider), t.consentAfter),
-    h('p', null, h('a', { href: new URL('confidentialite/', root), target: '_blank' }, t.privacy)),
-    accept,
-    button(t.consentLater, () => box.close(), 'plain'),
-  );
+  if (consenting) return;
+  consenting = true;
+  const opening = mic.openMic().catch((e) => e); // tout de suite, pendant l'appui (iOS)
+  try {
+    await api.consent(source);
+  } catch (e) {
+    return showError(e, () => askConsent(then));
+  } finally {
+    consenting = false;
+  }
+  track('web_consent');
+  const failed = await opening;
+  failed ? micBlocked(failed, () => prepareMic(then)) : ready(then);
 }
+
+const consentNote = () => !api.hasConsent() && h('p', { class: 'note' }, t.consentLine,
+  h('a', { href: new URL('confidentialite/#test-web', root), target: '_blank' }, t.privacy), '.');
 
 async function prepareMic(then) {
   try {
@@ -137,7 +134,7 @@ function home() {
     ),
     h('div', { class: 'bottom' },
       button(t.cta, () => askConsent(() => { state.flow = 'test'; nextSentence(); })),
-      note(t.reassurance)),
+      note(t.reassurance), consentNote()),
     h('section', { class: 'faq' }, t.faq.map(([q, a]) => h('details', null, h('summary', null, q), h('p', null, a)))),
   );
 }
@@ -403,7 +400,7 @@ function duelLanding() {
       h('p', { class: 'quote', lang: 'en' }, highlighted(sentence)), h('p', { class: 'caption' }, sentence.fr)),
     h('div', { class: 'bottom' },
       button(duel ? t.accept : t.soloAccept, () => askConsent(() => reading(DUEL))),
-      note(duel ? t.noVoice(duel.name) : t.reassurance)),
+      note(duel ? t.noVoice(duel.name) : t.reassurance), consentNote()),
   );
 }
 

@@ -106,7 +106,6 @@ for (const [status, expected] of [['rejected', 'trop de bruit'], ['quota', 'limi
   mode = 'ok';
   page = await open('/defi/61/?c=K7Q2M9TX', { config: fake });
   await click(page, /Relever le défi/);
-  await click(page, /J’accepte/);
   mode = status;
   await read(page);
   await sees(page, new RegExp(expected, 'i'));
@@ -121,7 +120,6 @@ await read(page);
 await sees(page, 'On n’entend pas la différence');
 page = await open('/defi/61/?c=K7Q2M9TX', { config: fake });
 await click(page, /Relever le défi/);
-await click(page, /J’accepte/);
 nextScore = 48;
 await read(page);
 await sees(page, '13 points de moins que Léa');
@@ -135,7 +133,6 @@ mode = 'ok';
 page = await open('/test/?s=tiktok-012', { config: fake });
 await snap(page, '1-test');
 await click(page, /Faire mon test/);
-await click(page, /J’accepte/);
 for (let i = 0; i < 3; i++) {
   await sees(page, `phrase ${i + 1} sur 3`);
   await read(page);
