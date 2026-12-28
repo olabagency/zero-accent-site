@@ -18,7 +18,6 @@ a { color: var(--violet); }
 .caption, .note, small { font-size: 13px; line-height: 17px; color: var(--text-muted); }
 .note { text-align: center; }
 .center { text-align: center; }
-.demo { font-size: 13px; line-height: 17px; background: var(--butter); border-radius: 14px; padding: 8px 12px; }
 .pill { align-self: flex-start; font-size: 14px; border-radius: 999px; padding: 5px 12px; background: var(--violet-tint); color: var(--violet-light); }
 .pill.mint { background: var(--mint); color: var(--text); }
 .pill.butter { background: var(--yellow-tint); color: var(--yellow-light); }

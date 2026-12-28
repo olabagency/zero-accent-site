@@ -1,7 +1,6 @@
 # Zéro Accent : site public
 
-Accueil, test d'accent web, duel, pages légales et d'aide. Servi aujourd'hui par GitHub Pages depuis
-la branche `main` : https://olabagency.github.io/zero-accent-site/
+Accueil, test d'accent web, duel, pages légales et d'aide : https://zeroaccent.app/ (branche `main`).
 
 Cahier des charges : [`docs/cahier-des-charges-test-accent-web.pdf`](docs/cahier-des-charges-test-accent-web.pdf)
 
@@ -11,6 +10,7 @@ Cahier des charges : [`docs/cahier-des-charges-test-accent-web.pdf`](docs/cahier
 - `confidentialite/`, `conditions/`, `support/`, `suppression/`, `mentions-legales/` : pages exigées par les boutiques
 - `assets/` : code du test (modules JavaScript sans dépendance), textes, réglages
 - `og/` : images d'aperçu des liens
+- `index.html`, `assets/home.*`, `assets/words/` : accueil, jeu d'écoute et voix des mots
 - `scripts/build.mjs` : régénère les couleurs, les pages de défi et les images
 - `tests/` : `npm test` (calculs) et `node tests/e2e.mjs` (parcours dans Chromium)
 
@@ -25,22 +25,18 @@ node --experimental-strip-types scripts/build.mjs --app ../zero-accent --images
 
 `--images` demande Playwright. Sans options, seules les pages sont réécrites.
 
-## Mode démo et mise en ligne
+## Mise en ligne du test
 
-Tant que `apiUrl` est vide dans `assets/config.js`, les notes sont **simulées**, la voix ne quitte pas
-le téléphone et les pages du test sont en `noindex`. Un défi de démo lit la note dans l'adresse.
+La note vient toujours d'Azure : rien n'est simulé. Tant que `apiUrl` est vide dans `assets/config.js`,
+`/test/` et `/defi/` annoncent l'ouverture prochaine et sont en `noindex`.
 
-Avant l'ouverture au public :
+1. Déployer le serveur depuis le dépôt de l'app (`docs/DEPLOIEMENT.md`, « Test d'accent web »).
+2. Remplir `apiUrl` et `anonKey`, puis `node --experimental-strip-types scripts/build.mjs`.
 
-- [ ] serveur ci-dessous écrit dans le dépôt de l'app, puis `apiUrl` et `anonKey` remplis et pages régénérées
-- [ ] `appStoreUrl` rempli (app publiée)
-- [ ] domaine `zeroaccent.app` branché sur un hébergement autorisant un usage commercial (le cahier des
-      charges propose Cloudflare ; GitHub Pages ne convient pas), mentions légales à jour
-- [ ] aperçus de lien vérifiés dans WhatsApp, iMessage et Instagram (ils pointent vers `zeroaccent.app`)
-- [ ] confidentialité et conditions relues
-- [ ] micro testé sur de vrais téléphones, dont TikTok et Instagram (lot W0)
+Restent avant de faire de la publicité : `appStoreUrl`, offre Azure S0, confidentialité et conditions
+relues, micro testé sur de vrais téléphones (TikTok, Instagram).
 
-## Ce que le serveur doit fournir
+## Contrat avec le serveur
 
 `POST {apiUrl}/functions/v1/…`, avec `apikey`, `Authorization: Bearer <anonKey>` et, après l'accord,
 `x-visit-token`. CORS limité au domaine du site, ces en-têtes autorisés.
@@ -58,7 +54,7 @@ Avant l'ouverture au public :
 Erreurs : 401 jeton invalide ; 429 avec `error: "busy"` (plafond du jour) ou autre (limite personnelle) ;
 5xx service en panne.
 
-La phrase `web_announce` (`assets/content.js`) reste à créer dans le contenu de l'app et à valider avec
+La phrase `web_announce` est créée par la migration 0020, inactive dans l'app ; elle reste à valider avec
 `deno task content:check`.
 
 ## Pas encore fait

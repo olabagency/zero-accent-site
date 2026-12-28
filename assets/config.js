@@ -1,7 +1,7 @@
 // Réglages du test web. Rien de secret ici : ce fichier est lu par le navigateur.
 // Les quotas, seuils et la marge du match nul sont tenus par le serveur (scoring_config).
 export const config = {
-  /** Adresse du projet Supabase (https://xxxx.supabase.co). Vide : mode démo, notes simulées. */
+  /** Adresse du projet Supabase (https://xxxx.supabase.co). Vide : le test annonce son ouverture. */
   apiUrl: '',
   /** Clé publique « anon » du projet. */
   anonKey: '',
@@ -9,6 +9,4 @@ export const config = {
   appStoreUrl: '',
   /** Domaine écrit sur l’image de story et dans les aperçus de lien. */
   domain: 'zeroaccent.app',
-  /** Utilisés seulement en démo ; en ligne, le serveur renvoie ses propres valeurs. */
-  demo: { drawMargin: 3, duelAttempts: 3 },
 };

@@ -47,59 +47,26 @@ async function read(page) {
   await page.mouse.up();
 }
 
-// ---- Démo : test complet ----
-let page = await open('/test/?s=tiktok-012');
-await snap(page, '1-accueil');
-await click(page, /Faire mon test/);
-await snap(page, '2-accord');
-await click(page, /J’accepte/);
+// ---- Fermé tant que le serveur n'est pas renseigné : aucune note inventée ----
+const closed = async (tab) => tab.route('**/assets/config.js', (route) => route.fulfill({
+  contentType: 'text/javascript', body: "export const config = { apiUrl: '', anonKey: '', appStoreUrl: '', domain: 'zeroaccent.app' };",
+}));
+let page = await open('/test/', { config: closed });
+await sees(page, 'Le test ouvre très bientôt');
+
+// ---- Accueil : jeu d'écoute et sons ----
+page = await open('/');
+await snap(page, '0-accueil-site');
 for (let i = 0; i < 3; i++) {
-  await sees(page, `phrase ${i + 1} sur 3`);
-  if (i === 1) await snap(page, '3-lecture');
-  await read(page);
-  await click(page, i < 2 ? /Phrase suivante/ : /Voir mon résultat/);
+  await click(page, /Écouter le mot/);
+  await page.locator('#game-choices button').first().click();
+  await click(page, i < 2 ? /Mot suivant/ : /Voir mon score/);
 }
-await sees(page, 'Ton annonce de bord');
-await page.waitForTimeout(1100);
-await snap(page, '4-resultat');
-assert.deepEqual(await page.evaluate(() => Object.keys(localStorage)), ['za_visit']);
-
-const download = page.waitForEvent('download');
-await click(page, 'Partager mon score');
-const story = await (await download).path();
-if (shots) await (await import('node:fs/promises')).copyFile(story, join(shots, '5-story.png'));
-
-await click(page, /Défier un ami/);
-await page.getByLabel(/Ton prénom/).fill('Léa <3');
-await click(page, 'Envoyer le défi');
-await sees(page, 'Lettres, espaces');
-await page.getByLabel(/Ton prénom/).fill('Léa');
-await click(page, 'Envoyer le défi');
-const link = await page.getByRole('link', { name: 'Envoyer sur WhatsApp' }).getAttribute('href');
-const duelUrl = new URL(decodeURIComponent(link.split('text=')[1]).match(/http\S+/)[0]);
-assert.match(duelUrl.pathname, /^\/defi\/\d+\/$/);
-assert.equal(duelUrl.searchParams.get('s'), 'tiktok-012');
-await click(page, 'Fermer');
-await click(page, 'Effacer mon test');
-await sees(page, 'Ton test est effacé');
-assert.equal(await page.evaluate(() => localStorage.length), 0);
-
-// ---- Démo : lien reçu, verdict, puis test complet en 2 phrases ----
-page = await open(duelUrl.pathname + duelUrl.search);
-await sees(page, 'à battre');
-await snap(page, '6-defi-recu');
-await click(page, /Relever le défi/);
-await click(page, /J’accepte/);
-await read(page);
-await sees(page, /Ta lecture/);
-await snap(page, '7-verdict');
-await click(page, 'Faire le test complet');
-await sees(page, 'phrase 1 sur 3');
-await read(page);
-await click(page, /Phrase suivante/);
-await read(page);
-await click(page, /Voir mon résultat/);
-await sees(page, 'Ton annonce de bord');
+await sees(page, 'sur 3');
+await page.getByRole('tab', { name: /h soufflé/ }).click();
+await sees(page, 'Ne le prononce pas');
+assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'débordement horizontal');
+if (shots) await page.screenshot({ path: join(shots, '0-accueil-entier.png'), fullPage: true });
 
 // ---- Serveur simulé ----
 let mode = 'ok';
@@ -125,6 +92,7 @@ const fake = async (tab) => {
     const body = req.postDataJSON();
     calls.push(body.action === 'event' ? body.name : body.action);
     if (body.action === 'visit') return json(200, { token: 'tok' });
+    if (body.action === 'duel_create') return json(200, { code: 'K7Q2M9TX', score: nextScore });
     if (body.action === 'duel_get') return mode === 'gone' ? json(404, {}) : json(200, { score: 61, name: 'Léa', draw_margin: 3, attempts_left: 3 });
     return json(200, {});
   });
@@ -159,6 +127,39 @@ await read(page);
 await sees(page, '13 points de moins que Léa');
 await snap(page, '8-victoire');
 for (const name of ['visit', 'duel_get', 'web_consent', 'web_mic_ready', 'web_duel_opened', 'web_duel_played']) assert.ok(calls.includes(name), name);
+
+
+// ---- Test complet, défi, effacement ----
+nextScore = 68;
+mode = 'ok';
+page = await open('/test/?s=tiktok-012', { config: fake });
+await snap(page, '1-test');
+await click(page, /Faire mon test/);
+await click(page, /J’accepte/);
+for (let i = 0; i < 3; i++) {
+  await sees(page, `phrase ${i + 1} sur 3`);
+  await read(page);
+  await click(page, i < 2 ? /Phrase suivante/ : /Voir mon résultat/);
+}
+await sees(page, 'Ton annonce de bord');
+assert.deepEqual(await page.evaluate(() => Object.keys(localStorage)), ['za_visit']);
+const download = page.waitForEvent('download');
+await click(page, 'Partager mon score');
+await (await download).path();
+await click(page, /Défier un ami/);
+await page.getByLabel(/Ton prénom/).fill('Léa <3');
+await click(page, 'Envoyer le défi');
+await sees(page, 'Lettres, espaces');
+await page.getByLabel(/Ton prénom/).fill('Léa');
+await click(page, 'Envoyer le défi');
+const link = await page.getByRole('link', { name: 'Envoyer sur WhatsApp' }).getAttribute('href');
+const duelUrl = new URL(decodeURIComponent(link.split('text=')[1]).match(/http\S+/)[0]);
+assert.equal(duelUrl.pathname, '/defi/68/');
+assert.equal(duelUrl.searchParams.get('s'), 'tiktok-012');
+await click(page, 'Fermer');
+await click(page, 'Effacer mon test');
+await sees(page, 'Ton test est effacé');
+assert.equal(await page.evaluate(() => localStorage.length), 0);
 
 assert.deepEqual(errors, []);
 await browser.close();

@@ -36,7 +36,6 @@ const note = (label) => h('p', { class: 'note' }, label);
 function show(...children) {
   app.replaceChildren(
     h('header', { class: 'brand' }, h('a', { href: url('./') }, h('img', { src: new URL('logo.svg', root), alt: '' }), t.brand)),
-    api.demo ? h('p', { class: 'demo', role: 'status' }, t.demo) : '',
     ...children.flat().filter(Boolean),
   );
   window.scrollTo(0, 0);
@@ -77,7 +76,6 @@ function askConsent(then) {
   const box = dialog(
     h('h2', null, t.consentTitle),
     h('p', null, t.consentBefore, h('strong', null, t.consentProvider), t.consentAfter),
-    api.demo ? h('p', { class: 'demo' }, t.demo) : '',
     h('p', null, h('a', { href: new URL('confidentialite/', root), target: '_blank' }, t.privacy)),
     accept,
     button(t.consentLater, () => box.close(), 'plain'),
@@ -221,7 +219,7 @@ function reading(index) {
     h('p', { class: 'lead' }, sentence.fr),
     h('p', null, t.readHint),
     state.flow === 'test' ? h('div', { class: 'steps', 'aria-hidden': 'true' }, [0, 1, 2].map((i) => h('i', { class: state.readings[i] ? 'done' : '' }))) : '',
-    h('div', { class: 'bottom center' }, micButton, status, note(api.demo ? t.demo : t.voiceNotKept)),
+    h('div', { class: 'bottom center' }, micButton, status, note(t.voiceNotKept)),
   );
 }
 
@@ -250,7 +248,7 @@ function showError(error, retry) {
     state.duel = null;
     return show(h('h1', null, t.errors.GONE), button(t.startOwn, () => { location.href = url('defi/'); }));
   }
-  const final = code === 'QUOTA' || code === 'BUSY';
+  const final = code === 'QUOTA' || code === 'BUSY' || code === 'DUEL_LIMIT';
   show(h('h1', null, t.errors[code] ?? t.errors.UNKNOWN), final ? storeButton() : button(t.retry, retry));
 }
 
@@ -305,7 +303,6 @@ function result() {
 
   const thanks = h('div', { class: 'choices' }, t.feedbackOptions.map(([value, label]) =>
     button(label, () => {
-      api.feedback(value).catch(() => {});
       track('web_feedback', { value });
       thanks.replaceChildren(note(t.thanks));
     }, 'chip')));
@@ -346,7 +343,7 @@ async function eraseTest() {
 
 async function shareStory(score, words, tag) {
   try {
-    const blob = await storyImage({ score, words, tag, demo: api.demo });
+    const blob = await storyImage({ score, words, tag });
     const file = new File([blob], 'zero-accent.png', { type: 'image/png' });
     if (navigator.canShare?.({ files: [file] })) return await navigator.share({ files: [file] });
     const href = URL.createObjectURL(blob);
@@ -460,6 +457,7 @@ function played(res) {
 // ---- Démarrage ----
 
 async function boot() {
+  if (!api.open) return show(h('h1', null, t.closedTitle), h('p', { class: 'lead' }, t.closed), h('a', { class: 'btn primary', href: url('./') }, t.back));
   if (document.body.dataset.page !== 'defi') return home();
   state.flow = 'duel';
   const params = parseDuel(location.pathname, location.search);

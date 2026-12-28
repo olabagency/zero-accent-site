@@ -2,36 +2,111 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Accueil · Zéro Accent</title>
-<meta name="description" content="Zéro Accent note ton accent anglais phrase par phrase et te dit quel son te trahit.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self'">
+<title>Combien d’accent français as-tu en anglais ? · Zéro Accent</title>
+<meta name="description" content="Fais le test d’accent anglais gratuit : 3 phrases, 1 minute, sans compte. Zéro Accent te dit quels sons te trahissent.">
+<link rel="canonical" href="https://zeroaccent.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Combien d’accent français as-tu en anglais ?">
+<meta property="og:description" content="3 phrases, 1 minute, sans compte.">
+<meta property="og:url" content="https://zeroaccent.app/">
+<meta property="og:image" content="https://zeroaccent.app/og/defi.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F7F3FB">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" href="assets/bricolage-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/home.css">
+<script type="module" src="assets/home.js"></script>
 </head>
 <body>
-<header class="top">
-  <a class="brand" href=""><img src="logo.svg" alt="">Zéro Accent</a>
-  <nav class="links" aria-label="Pages"><a href="" aria-current="page">Accueil</a><a href="test/">Test d’accent</a><a href="support/">Aide</a><a href="confidentialite/">Confidentialité</a><a href="conditions/">Conditions</a><a href="mentions-legales/">Mentions légales</a></nav>
+<header class="top wrap">
+  <a class="brand" href="./"><img src="logo.svg" alt="" width="34" height="34">Zéro Accent</a>
+  <a class="btn small" href="test/">Faire le test</a>
 </header>
+
 <main>
-
-<section class="hero">
-  <img src="logo.svg" alt="">
-  <h1>Zéro Accent</h1>
-  <p>L’app qui note ton accent anglais phrase par phrase et te dit quel son te trahit.</p>
-  <p><a class="cta" href="test/">Faire mon test d’accent 🎙️</a></p>
-  <p class="note">Démo pour l’instant : les notes sont simulées.</p>
+<section class="hero wrap" id="hero">
+  <div class="banner">
+    <div class="copy">
+      <p class="pill">🇫🇷 → 🇬🇧 Conçu pour les francophones</p>
+      <h1>Combien d’accent français as-&#8288;tu en anglais ?</h1>
+      <p class="lead">Lis 3 phrases. En 1 minute, tu sais quels sons te trahissent.</p>
+      <a class="btn" href="test/">Faire le test 🎙️</a>
+      <p class="small-print">Gratuit · sans compte · 1 minute</p>
+    </div>
+    <div class="art" aria-hidden="true">
+      <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="score"><strong>68<small>%</small></strong><span>d’accent</span></div>
+      <span class="float f1">🐍 think</span>
+      <span class="float f2">💨 house</span>
+      <span class="float f3">🐑 ship</span>
+      <p class="caption">Exemple de résultat</p>
+    </div>
+  </div>
 </section>
-<div class="grid">
-  <a href="support/"><strong>Aide</strong><span>Abonnement, notes, rappels, contact</span></a>
-  <a href="confidentialite/"><strong>Confidentialité</strong><span>Ce qu’on garde, pourquoi, combien de temps</span></a>
-  <a href="conditions/"><strong>Conditions d’utilisation</strong><span>Le service et l’abonnement</span></a>
-  <a href="suppression/"><strong>Supprimer mon compte</strong><span>Effacer toutes tes données</span></a>
-</div>
 
+<section class="wrap" aria-labelledby="game-title">
+  <p class="kicker">Échauffement</p>
+  <h2 id="game-title">Ton oreille entend-elle la différence ?</h2>
+  <p class="muted">3 mots. Écoute, puis choisis celui que tu as entendu.</p>
+  <div class="card game" id="game">
+    <p class="progress" id="game-progress">Mot 1 sur 3</p>
+    <button type="button" class="play" id="game-play" aria-label="Écouter le mot">▶</button>
+    <div class="choices" id="game-choices"></div>
+    <p class="feedback" id="game-feedback" aria-live="polite"></p>
+    <button type="button" class="btn lilac" id="game-next" hidden>Mot suivant</button>
+    <noscript><p>Active JavaScript pour jouer.</p></noscript>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="sounds-title">
+  <p class="kicker">Les pièges</p>
+  <h2 id="sounds-title">6 sons qui trahissent un francophone</h2>
+  <p class="muted">Touche un son pour voir le piège et écouter un exemple.</p>
+  <div class="tabs" role="tablist" aria-label="Sons" id="sound-tabs"></div>
+  <div class="card sound" role="tabpanel" id="sound-panel"></div>
+</section>
+
+<section class="wrap" aria-labelledby="how-title">
+  <h2 id="how-title">Comment ça marche</h2>
+  <ol class="steps">
+    <li><span>1</span><div><strong>Tu lis 3 phrases</strong><p>Dans ton navigateur, sans rien installer.</p></div></li>
+    <li><span>2</span><div><strong>Tu vois ta note</strong><p>Ton pourcentage d’accent français, mot par mot. Plus c’est bas, mieux c’est.</p></div></li>
+    <li><span>3</span><div><strong>Tu sais quoi travailler</strong><p>Les sons qui te trahissent, du plus marqué au moins marqué.</p></div></li>
+  </ol>
+</section>
+
+<section class="wrap" aria-labelledby="duel-title">
+  <div class="duel">
+    <p class="kicker">⚔️ Le duel</p>
+    <h2 id="duel-title">Qui a le moins d’accent ?</h2>
+    <p>Une seule phrase, l’annonce de bord, 10 secondes. Envoie ta note à un ami : le plus petit score gagne.</p>
+    <p class="quote" lang="en">“Ladies and gentlemen, welcome aboard this flight.”</p>
+    <a class="btn" href="defi/">Lancer un défi ✈️</a>
+  </div>
+</section>
+
+<section class="wrap faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">Questions fréquentes</h2>
+  <details><summary>C’est vraiment gratuit ?</summary><p>Oui. Le test et le duel sont gratuits et sans compte. L’application Zéro Accent, pour corriger tes sons, arrive bientôt sur l’App Store.</p></details>
+  <details><summary>Comment la note est-elle calculée ?</summary><p>Microsoft Azure AI Speech compare chaque son de ta lecture à la prononciation attendue en anglais. C’est un indicateur d’entraînement, pas une certification : il peut se tromper, surtout dans le bruit.</p></details>
+  <details><summary>Ma voix est-elle gardée ?</summary><p>Non. Elle est notée puis oubliée. Voir la <a href="confidentialite/#test-web">politique de confidentialité</a>.</p></details>
+  <details><summary>Et si j’ai un accent britannique ?</summary><p>La note compare ta lecture à l’anglais américain. Un accent britannique peut compter contre toi sur certains sons, en particulier le r.</p></details>
+</section>
+
+<section class="wrap final">
+  <h2>Prêt à savoir ?</h2>
+  <a class="btn" href="test/">Faire le test 🎙️</a>
+</section>
 </main>
-<footer>
-  <p>Zéro Accent est édité par AB ECOM LLC. Contact : <a href="mailto:contact@zeroaccent.app">contact@zeroaccent.app</a>. <a href="suppression/">Supprimer mon compte</a></p>
+
+<footer class="wrap">
+  <nav aria-label="Pages"><a href="support/">Aide</a><a href="confidentialite/">Confidentialité</a><a href="conditions/">Conditions</a><a href="mentions-legales/">Mentions légales</a><a href="suppression/">Supprimer mon compte</a></nav>
+  <p>Zéro Accent est édité par AB ECOM LLC. Contact : <a href="mailto:contact@zeroaccent.app">contact@zeroaccent.app</a></p>
 </footer>
+
+<div class="sticky" id="sticky"><a class="btn" href="test/">Faire le test 🎙️</a></div>
 </body>
 </html>

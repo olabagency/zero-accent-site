@@ -1,7 +1,9 @@
 // Textes visibles. « app » : repris de src/i18n/fr.json. Le reste : cahier des charges (clé web).
 export const t = {
   brand: 'Zéro Accent',
-  demo: 'Démo : les notes sont simulées et ta voix reste sur ton téléphone.',
+  closedTitle: 'Le test ouvre très bientôt',
+  closed: 'Nous branchons la notation. Reviens dans quelques jours.',
+  back: 'Retour à l’accueil',
 
   // Accueil du test
   tag: '🇫🇷 → 🇬🇧 Conçu pour les francophones',
@@ -99,7 +101,6 @@ export const t = {
   storyFooter: 'Et toi, combien d’accent ?',
   storyTag: '✈️ Mon annonce de bord',
   storyTagTest: '🥁 Mon accent français',
-  storyDemo: 'Démo, note simulée',
   shareFailed: 'Le partage n’a pas marché. Réessaie.',
   saveImage: 'Image enregistrée',
 
@@ -122,6 +123,7 @@ export const t = {
     SERVER: 'Le service de notation ne répond pas, réessaie dans un instant.',
     QUOTA: 'Tu as atteint la limite d’essais du jour. Reviens demain !',
     BUSY: 'Beaucoup de monde passe le test. Reviens demain, ou essaie l’app.',
+    DUEL_LIMIT: 'Tu as déjà fait tes 3 lectures pour ce défi.',
     GONE: 'Ce défi n’est plus disponible. Lance le tien !',
     UNKNOWN: 'Quelque chose s’est mal passé. Réessaie.',
   },

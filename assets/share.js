@@ -3,7 +3,7 @@ import { config } from './config.js';
 import { ringName } from './logic.js';
 import { t } from './texts.js';
 
-export async function storyImage({ score, words, tag, demo }) {
+export async function storyImage({ score, words, tag }) {
   await document.fonts.load('800 100px Bricolage');
   const css = getComputedStyle(document.documentElement);
   const v = (name) => css.getPropertyValue(name).trim();
@@ -73,7 +73,6 @@ export async function storyImage({ score, words, tag, demo }) {
   const pill = c.measureText(address).width + 100;
   box(540 - pill / 2, 1650, pill, 130, 65, v('--text'));
   text(address, 540, 1718, 66, v('--surface'));
-  if (demo) text(t.storyDemo, 540, 1850, 40, v('--text-muted'));
 
   return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('canvas'))), 'image/png'));
 }
