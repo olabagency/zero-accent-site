@@ -56,6 +56,17 @@ const closed = async (tab) => tab.route('**/static/config.js', (route) => route.
 let page = await open('/test/', { config: closed });
 await sees(page, 'Le test ouvre très bientôt');
 
+// ---- Référencement ----
+const sitemap = await readFile(join(root, 'sitemap.xml'), 'utf8');
+for (const [, path] of sitemap.matchAll(/<loc>https:\/\/zeroaccent\.app(\/[^<]*)<\/loc>/g)) {
+  const html = await readFile(join(root, path, 'index.html'), 'utf8');
+  assert.ok(html.includes(`rel="canonical" href="https://zeroaccent.app${path}"`), `canonical ${path}`);
+  assert.ok(!html.includes('noindex'), `indexable ${path}`);
+  assert.match(html, /<meta name="description"/);
+}
+assert.match(await readFile(join(root, 'defi/61/index.html'), 'utf8'), /noindex, follow/);
+JSON.parse((await readFile(join(root, 'index.html'), 'utf8')).match(/ld\+json">(.*?)<\/script>/s)[1]);
+
 // ---- Accueil : jeu d'écoute et sons ----
 page = await open('/');
 await snap(page, '0-accueil-site');

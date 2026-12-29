@@ -29,11 +29,15 @@ if (args.includes('--app')) {
 }
 
 const site = `https://${config.domain}`;
-const description = 'Une phrase, 10 secondes, sans compte.';
+const short = 'Une phrase, 10 secondes, sans compte.';
 
 /** up : chemin relatif vers la racine du site. */
-function page({ up, kind, title, image, path }) {
-  const robots = config.apiUrl ? '' : '\n<meta name="robots" content="noindex">';
+// intro : texte présent avant le JavaScript (moteurs de recherche), remplacé dès que la page démarre.
+function page({ up, kind, title, image, path, description = short, index = false, intro }) {
+  // Les 101 pages de note ne servent qu'aux aperçus de lien : hors des résultats de recherche.
+  const robots = config.apiUrl && index
+    ? `\n<link rel="canonical" href="${site}/${path}">`
+    : '\n<meta name="robots" content="noindex, follow">';
   const api = config.apiUrl ? ` ${new URL(config.apiUrl).origin}` : '';
   return `<!DOCTYPE html>
 <html lang="fr">
@@ -60,14 +64,18 @@ function page({ up, kind, title, image, path }) {
 <script type="module" src="${up}static/app.js"></script>
 </head>
 <body data-page="${kind}">
-<main id="app"><noscript><p>Active JavaScript pour faire le test.</p></noscript></main>
+<main id="app">${intro ? `\n<h1>${intro[0]}</h1>\n<p class="lead">${intro[1]}</p>\n` : ''}<noscript><p>Active JavaScript pour faire le test.</p></noscript></main>
 </body>
 </html>
 `;
 }
 
-write('test/index.html', page({ up: '../', kind: 'test', title: 'Combien d’accent français as-tu en anglais ?', image: 'og/defi.png', path: 'test/' }));
-write('defi/index.html', page({ up: '../', kind: 'defi', title: 'Et toi, combien d’accent ?', image: 'og/defi.png', path: 'defi/' }));
+write('test/index.html', page({ up: '../', kind: 'test', title: 'Faire le test d’accent anglais en ligne', image: 'og/defi.png', path: 'test/', index: true,
+  description: 'Lis 3 phrases en anglais et obtiens ton pourcentage d’accent français, mot par mot. Gratuit, sans compte, 1 minute, directement dans ton navigateur.',
+  intro: ['Combien d’accent français as-tu en anglais ?', 'Lis 3 phrases. En 1 minute, tu sais quels sons te trahissent.'] }));
+write('defi/index.html', page({ up: '../', kind: 'defi', title: 'Duel d’accent anglais : défie un ami', image: 'og/defi.png', path: 'defi/', index: true,
+  description: 'Qui a le moins d’accent français en anglais ? Lis une phrase, envoie ta note à un ami : le plus petit score gagne. Gratuit et sans compte.',
+  intro: ['Et toi, combien d’accent ?', 'Une phrase, 10 secondes. Envoie ta note à un ami : le plus petit score gagne.'] }));
 for (let n = 0; n <= 100; n++) {
   write(`defi/${n}/index.html`, page({ up: '../../', kind: 'defi', title: `${n} % d’accent à battre. Et toi ?`, image: `og/${n}.png`, path: `defi/${n}/` }));
 }

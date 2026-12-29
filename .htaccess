@@ -12,3 +12,11 @@
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>
+
+# Une seule adresse pour le site (sans www), et une vraie page « introuvable ».
+ErrorDocument 404 /404.html
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.zeroaccent\.app$ [NC]
+  RewriteRule ^ https://zeroaccent.app%{REQUEST_URI} [R=301,L]
+</IfModule>
